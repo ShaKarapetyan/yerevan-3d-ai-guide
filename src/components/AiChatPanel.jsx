@@ -47,12 +47,20 @@ export default function AiChatPanel({ onRouteGenerated }) {
           className="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-sky-500"
           disabled={loading}
         />
-        <button
+                <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="bg-sky-600 hover:bg-sky-500 disabled:bg-slate-700 disabled:cursor-not-allowed rounded-lg px-4 py-2 text-sm font-medium transition-colors"
+          className="bg-sky-600 hover:bg-sky-500 disabled:bg-slate-700 disabled:cursor-not-allowed rounded-lg px-4 py-2 text-sm font-medium transition-colors min-w-20 flex items-center justify-center"
         >
-          {loading ? "..." : "Հարցնել"}
+          {loading ? (
+            <span className="flex gap-1">
+              <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+              <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+              <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce"></span>
+            </span>
+          ) : (
+            "Հարցնել"
+          )}
         </button>
       </form>
 

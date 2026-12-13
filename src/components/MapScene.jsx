@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react"
-import { Canvas } from "@react-three/fiber"
-import { OrbitControls, Html } from "@react-three/drei"
-import { LANDMARKS } from "../data/landmarks"
-import RouteLine from "./RouteLine"
-import CameraController from "./CameraController"
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import { LANDMARKS } from "../data/landmarks";
+import RouteLine from "./RouteLine";
+import CameraController from "./CameraController";
+import LandmarkMesh from "./LandmarkMesh";
 
 export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
   return (
@@ -24,18 +24,11 @@ export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
       </Html>
 
       {LANDMARKS.map((item) => {
-        const isActive = activeRouteIds.includes(item.id)
+        const isActive = activeRouteIds.includes(item.id);
 
         return (
           <group key={item.id} position={item.position}>
-            <mesh onClick={() => onSelectLandmark && onSelectLandmark(item)}>
-              <boxGeometry args={[0.8, item.position[1] * 2, 0.8]} />
-              <meshStandardMaterial
-                color={isActive ? "#38bdf8" : item.color}
-                emissive={isActive ? "#38bdf8" : "#000000"}
-                emissiveIntensity={isActive ? 0.5 : 0}
-              />
-            </mesh>
+            <LandmarkMesh item={item} isActive={isActive} onSelectLandmark={onSelectLandmark} />
             <Html position={[0, item.position[1] + 0.6, 0]} center>
               <div
                 className={`text-xs px-2 py-1 rounded whitespace-nowrap border ${
@@ -48,10 +41,10 @@ export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
               </div>
             </Html>
           </group>
-        )
+        );
       })}
 
       <RouteLine activeRouteIds={activeRouteIds} />
     </Canvas>
-  )
+  );
 }
