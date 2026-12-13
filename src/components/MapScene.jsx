@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber"
 import { OrbitControls, Html } from "@react-three/drei"
 import { LANDMARKS } from "../data/landmarks"
 import RouteLine from "./RouteLine"
+import CameraController from "./CameraController"
 
 export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
   return (
@@ -10,6 +11,7 @@ export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
       <ambientLight intensity={0.6} />
       <directionalLight position={[10, 15, 10]} intensity={1} />
       <OrbitControls makeDefault maxPolarAngle={Math.PI / 2.2} />
+      <CameraController activeRouteIds={activeRouteIds} />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3, 0, 5]}>
         <planeGeometry args={[20, 20]} />
