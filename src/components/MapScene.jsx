@@ -7,7 +7,7 @@ import CameraController from "./CameraController"
 
 export default function MapScene({ activeRouteIds = [], onSelectLandmark }) {
   return (
-    <Canvas camera={{ position: [10, 10, 10], fov: 45 }}>
+    <Canvas camera={{ position: [10, 10, 10], fov: 45 }} dpr={[1, 2]}>
       <ambientLight intensity={0.6} />
       <directionalLight position={[10, 15, 10]} intensity={1} />
       <OrbitControls makeDefault maxPolarAngle={Math.PI / 2.2} />
