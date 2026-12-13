@@ -6,7 +6,6 @@ export default function AiChatPanel({ onRouteGenerated }) {
   const [input, setInput] = useState("");
   const { routeIds, guideMessage, loading, error, generateRoute } = useTourRoute();
 
-  // Ճիշտ մոտեցում՝ useEffect-ով, ոչ թե render-ի ժամանակ
   useEffect(() => {
     if (routeIds.length > 0 && onRouteGenerated) {
       onRouteGenerated(routeIds);
